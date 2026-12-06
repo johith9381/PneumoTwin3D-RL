@@ -503,6 +503,8 @@ def main():
     app = QApplication(sys.argv)
     win = PneumoDesktopWindow()
     win.show()
+    win.raise_()
+    win.activateWindow()
     sys.exit(app.exec())
 
 
