@@ -1,0 +1,5 @@
+Experiment,Resolution,Loss,Backbone_Unfrozen,Test_AUC_ROC,Status
+"Baseline v1 (Single EfficientNet-B0 @ 256x256, Weighted BCE)",256x256,Weighted BCE,Partial,0.8447,Baseline
+"Expert A (Multi-Task U-Net @ 384x384, Restored Soft Dice + BCE)",384x384,MultiTask Dice+BCE,Full,0.9132,Improved (+384 Res)
+"Expert B (DenseNet-121 @ 384x384, Hard Negative Mining)",384x384,Weighted BCE,Full,0.7627,Improved (+384 Res)
+Dual-Expert v2 Hybrid (Expert A + Expert B @ 384x384),384x384,Hybrid Ensemble,Full,0.908,Top Ensemble

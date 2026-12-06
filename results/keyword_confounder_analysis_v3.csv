@@ -1,0 +1,7 @@
+Clinical_Keyword_Subgroup,Sample_Count,Correct_Rate,Mean_Predicted_PTX_Prob
+No Finding (Normal),9912,0.7052,0.0567
+Pneumothorax (Target Positive),2661,0.9169,0.228
+Effusion (Neg without PTX),4106,0.5197,0.0706
+Atelectasis (Neg without PTX),2854,0.5785,0.066
+Emphysema (Neg without PTX),644,0.1599,0.1891
+Pleural_Thickening (Neg without PTX),985,0.402,0.0979

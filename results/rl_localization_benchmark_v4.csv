@@ -1,0 +1,15 @@
+Dataset,Agent,N_Boxes,Mean_Final_IoU,Median_Final_IoU,Mean_Best_IoU,Recall_IoU_0.25,Recall_IoU_0.50,Avg_Steps,Mean_Return,Wilcoxon_p_vs_RawUNet
+SIIM-ACR Test Masks,Raw U-Net Tight BBox (mask > 0.35),384,0.3254,0.2402,0.3254,0.4792,0.2578,1.0,0.0,1.0
+SIIM-ACR Test Masks,U-Net Dominant Component Prior (Step 0),384,0.4069,0.3713,0.4069,0.6224,0.388,0.0,0.0,0.0
+SIIM-ACR Test Masks,Random Refiner Policy,384,0.3127,0.2757,0.4265,0.5339,0.224,5.92,-1.023,0.917959
+SIIM-ACR Test Masks,TD(0) Refiner,384,0.4069,0.3713,0.4069,0.6224,0.388,1.0,0.0,0.0
+SIIM-ACR Test Masks,SARSA(lambda) Refiner,384,0.4069,0.3713,0.4069,0.6224,0.388,1.0,0.0,0.0
+SIIM-ACR Test Masks,REINFORCE Refiner,384,0.4069,0.3713,0.4069,0.6224,0.388,1.0,0.0,0.0
+SIIM-ACR Test Masks,Guided Dueling Double-DQN Refiner (V4),384,0.3458,0.3176,0.4361,0.5911,0.2708,3.98,-0.661,0.027957
+NIH ChestX-ray14 External BBoxes,Raw U-Net Tight BBox (mask > 0.35),98,0.2142,0.1147,0.2142,0.2857,0.1429,1.0,0.0,1.0
+NIH ChestX-ray14 External BBoxes,U-Net Dominant Component Prior (Step 0),98,0.3758,0.3834,0.3758,0.602,0.398,0.0,0.0,0.0
+NIH ChestX-ray14 External BBoxes,Random Refiner Policy,98,0.3014,0.3054,0.3973,0.5612,0.2347,5.9,-0.823,0.003093
+NIH ChestX-ray14 External BBoxes,TD(0) Refiner,98,0.3758,0.3834,0.3758,0.602,0.398,1.0,0.0,1e-06
+NIH ChestX-ray14 External BBoxes,SARSA(lambda) Refiner,98,0.3758,0.3834,0.3758,0.602,0.398,1.0,0.0,1e-06
+NIH ChestX-ray14 External BBoxes,REINFORCE Refiner,98,0.3758,0.3834,0.3758,0.602,0.398,1.0,0.0,1e-06
+NIH ChestX-ray14 External BBoxes,Guided Dueling Double-DQN Refiner (V4),98,0.2883,0.2605,0.41,0.5102,0.1939,4.99,-0.942,0.004656

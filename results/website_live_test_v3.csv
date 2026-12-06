@@ -1,0 +1,7 @@
+Case,Allowed,ExpectedAllowed,GateLabel,Prediction,Prob,DigitalTwinSide,CollapsePct,PASS
+positive_xray.png,True,True,IN_DOMAIN_CHEST_XRAY,PNEUMOTHORAX DETECTED,0.8221,right,12.1,True
+negative_xray.png,True,True,IN_DOMAIN_CHEST_XRAY,NORMAL (NO PNEUMOTHORAX),0.0038,right,2.1,True
+non_chest_photo.jpg,False,False,Not a chest X-ray,,,,,True
+low_quality_xray.png,False,False,Chest X-ray but low quality/ambiguous,,,,,True
+External_NIH_00000013_001.png,True,True,IN_DOMAIN_CHEST_XRAY,PNEUMOTHORAX DETECTED,0.7787,right,8.0,True
+External_Inverted_CXR,True,True,IN_DOMAIN_CHEST_XRAY,PNEUMOTHORAX DETECTED,0.8221,right,12.1,True

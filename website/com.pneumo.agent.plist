@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.pneumo.agent</string>
+    <key>WorkingDirectory</key>
+    <string>/Users/chandrashanmukhi/Documents/RL</string>
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PORT</key>
+        <string>5050</string>
+        <key>MPLCONFIGDIR</key>
+        <string>/tmp/mpl_cache</string>
+    </dict>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/chandrashanmukhi/Documents/RL/venv_mac/bin/python</string>
+        <string>/Users/chandrashanmukhi/Documents/RL/website/app.py</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>StandardOutPath</key>
+    <string>/Users/chandrashanmukhi/Documents/RL/website/app.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/chandrashanmukhi/Documents/RL/website/app.log</string>
+</dict>
+</plist>

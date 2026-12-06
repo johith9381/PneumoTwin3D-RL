@@ -1,0 +1,36 @@
+================================================================================
+SIIM-ACR PNEUMOTHORAX SEGMENTATION & CLASSIFICATION DATASET GUIDE
+================================================================================
+
+1. DATASET OVERVIEW & REASON FOR EXCLUSION FROM ZIP ARCHIVE:
+   The full raw image and binary mask dataset consists of 12,047 chest radiographs
+   (24,103 total files) occupying 4.67 GB (4,895,033,504 bytes) on disk.
+   To ensure the final project archive remains lightweight, portable, and easily
+   shareable (<500 MB limit), the raw PNG images and ground truth masks are 
+   excluded from the archive, while all preprocessing pipelines, split manifests,
+   model checkpoints, RL agents, executed notebooks, and evaluation results are
+   fully preserved.
+
+2. LOCAL DIRECTORY STRUCTURE:
+   When present locally, the data is structured under:
+   /Users/chandrashanmukhi/Documents/RL/data/SIIM-ACR-real/siim-acr-pneumothorax/
+   ├── png_images/   (12,047 frontal chest radiographs, 1024x1024 / 256x256 / 384x384)
+   └── png_masks/    (12,047 ground truth binary pneumothorax masks)
+
+3. HOW TO DOWNLOAD & REPRODUCE:
+   Option A (Automated Python Script):
+      Run the automated multi-threaded downloader:
+      $ python scripts/fast_download.py
+      or
+      $ python scripts/superfast_download.py
+
+   Option B (Official Kaggle CLI):
+      $ kaggle datasets download -d vbookshelf/pneumothorax-chest-xray-images-and-masks -p data/
+      $ unzip data/pneumothorax-chest-xray-images-and-masks.zip -d data/SIIM-ACR-real/siim-acr-pneumothorax/
+
+4. DATA SPLITS & PATIENT ISOLATION (ZERO LEAKAGE):
+   - Training Set:   8,432 cases (70%)
+   - Validation Set: 1,807 cases (15%) - used strictly for threshold tuning (tau=0.530)
+   - Test Set:       1,808 cases (15%) - evaluated once with fixed decision threshold
+   Patient hash verification is automated in `notebooks/03_check_leakage_hashes.ipynb`.
+================================================================================

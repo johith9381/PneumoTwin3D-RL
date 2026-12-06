@@ -1,0 +1,2 @@
+Val_Optimal_Mask_Tau,Val_Mean_Dice,Test_Pos_Cases,Test_Mean_Dice,Test_Median_Dice,Test_Mean_IoU,Test_Mean_Hausdorff_px
+0.7,0.5099,384,0.4846,0.5193,0.3568,106.6

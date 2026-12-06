@@ -1,0 +1,3 @@
+Cohort,True_Positives,True_Negatives,False_Positives,False_Negatives
+Full Imbalanced Test (1808 cases),305,1246,178,79
+Balanced Test Subset (768 cases),305,339,45,79

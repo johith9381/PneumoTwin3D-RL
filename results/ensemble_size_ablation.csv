@@ -1,0 +1,5 @@
+Ensemble_Configuration,Test_AUC_ROC
+1-Expert (Baseline v1: Single EfficientNet-B0 @ 256x256),0.8447
+1-Expert (Expert A: Multi-Task U-Net @ 384x384),0.9132
+1-Expert (Expert B: DenseNet-121 @ 384x384),0.7627
+2-Expert Ensemble v2 (Expert A + Expert B @ 384x384),0.908

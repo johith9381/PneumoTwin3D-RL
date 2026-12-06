@@ -1,0 +1,31 @@
+# Python / Virtual Environments / Caches
+__pycache__/
+*.py[cod]
+*.pyo
+.DS_Store
+.ipynb_checkpoints/
+venv/
+venv_mac/
+*.log
+*.pid
+
+# Large Raw Datasets (Download instructions in DATASET.txt / README.md)
+data/siim*/
+data/siim_acr*/
+data/NIH-ChestXray14/
+data/ood_cifar10/
+*.dcm
+
+# Compiled App Bundles & Archives (>100MB GitHub limit; hosted on GitHub Releases)
+desktop_app/build/
+desktop_app/dist/
+*.zip
+*.tar.gz
+*.npz
+
+# Model Checkpoints & Heavy Weights (>10MB; hosted cleanly on GitHub Releases v1.0.0)
+checkpoints/*.pt
+checkpoints/**/*.pt
+checkpoints/onnx/expert_*.onnx
+desktop_app/assets/models/expert_*.onnx
+data/test_10m.bin

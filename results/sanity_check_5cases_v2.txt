@@ -1,0 +1,7 @@
+# Sanity Check: 5 Hand-Picked Test Cases (v2 Model)
+
+- Case `105_train_1_.png`: Ground Truth = `PNEUMOTHORAX` (`1`), Predicted Prob = `0.8946` -> Predicted = `PNEUMOTHORAX` (**CORRECT**)
+- Case `489_test_0_.png`: Ground Truth = `NORMAL` (`0`), Predicted Prob = `0.1428` -> Predicted = `NORMAL` (**CORRECT**)
+- Case `1709_train_1_.png`: Ground Truth = `PNEUMOTHORAX` (`1`), Predicted Prob = `0.8895` -> Predicted = `PNEUMOTHORAX` (**CORRECT**)
+- Case `984_test_0_.png`: Ground Truth = `NORMAL` (`0`), Predicted Prob = `0.4220` -> Predicted = `NORMAL` (**CORRECT**)
+- Case `917_train_1_.png`: Ground Truth = `PNEUMOTHORAX` (`1`), Predicted Prob = `0.3032` -> Predicted = `NORMAL` (**DISCREPANCY**)

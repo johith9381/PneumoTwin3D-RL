@@ -1,0 +1,6 @@
+Component,ONNX_Path,Size_MB,Max_Numerical_Diff,PyTorch_CPU_ms,ONNX_CPU_ms,Speedup_x
+DomainGateV2 (MobileNetV3-S 224),checkpoints/onnx/domain_gate_v2.onnx,5.81,5e-07,55.76,5.4,10.33
+Expert A (MultiTaskUNet v4 384),checkpoints/onnx/expert_a_v4.onnx,41.61,0.0259705,222.35,136.97,1.62
+Expert B (DenseNet-121 v4 384),checkpoints/onnx/expert_b_v4.onnx,28.97,1e-07,74.56,119.21,0.63
+Expert C (ConvNeXt-Tiny v4 384),checkpoints/onnx/expert_c_v4.onnx,107.34,2e-07,762.24,262.06,2.91
+RL Box Refiner v4 (Dueling DQfD),checkpoints/onnx/dqn_loc_v4.onnx,0.17,7e-07,0.17,0.03,6.02

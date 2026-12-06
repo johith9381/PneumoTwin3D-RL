@@ -1,0 +1,2 @@
+Evaluation_Split,Total_Cases,Positive_Cases,Negative_Cases,Decision_Threshold,Accuracy,Precision,Sensitivity_Recall,Specificity,F1_Score,AUC_ROC,AUC_PR,False_Negative_Rate,True_Positives_TP,True_Negatives_TN,False_Positives_FP,False_Negatives_FN
+"Balanced Test Subset (n=384 positive, n=384 negative)",768,384,384,0.12,0.8008,0.7783,0.8411,0.7604,0.8085,0.8834,0.8794,0.1589,323,292,92,61

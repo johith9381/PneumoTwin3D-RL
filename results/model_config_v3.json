@@ -1,0 +1,25 @@
+{
+  "version": "v3_multicohort_384_platt",
+  "img_size": 384,
+  "weights": {
+    "expert_a": 0.4,
+    "expert_b": 0.3,
+    "expert_c": 0.3
+  },
+  "platt": {
+    "expert_a": {
+      "coef": 1.6501211113949716,
+      "intercept": -1.4888008989767751
+    },
+    "expert_b": {
+      "coef": 2.2952837110607356,
+      "intercept": -2.093021582651756
+    },
+    "expert_c": {
+      "coef": 2.4732463060547643,
+      "intercept": -1.7097782695441184
+    }
+  },
+  "optimal_decision_threshold": 0.2775,
+  "nih_optimal_threshold": 0.045
+}

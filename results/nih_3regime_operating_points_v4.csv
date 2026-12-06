@@ -1,0 +1,5 @@
+Clinical_Regime,Cohort_Size,Unique_Patients,Tau,Accuracy,Balanced_Acc,Sensitivity,Specificity,Precision,F1_Score,AUC_ROC,AUC_PR,ECE_10bin
+Regime 1: High-Sensitivity Screening (Val Sens >= 0.90),25596,2797,0.0175,0.4366,0.6738,0.9733,0.3743,0.1529,0.2643,0.8692,0.4286,0.0242
+Regime 2: Balanced Clinical Triage (Youden J),25596,2797,0.045,0.6598,0.7735,0.9169,0.63,0.2233,0.3591,0.8692,0.4286,0.0242
+Regime 3: High-Specificity Rule-In (Val Spec >= 0.88),25596,2797,0.0625,0.7295,0.7948,0.8771,0.7124,0.2614,0.4027,0.8692,0.4286,0.0242
+Regime 4: High-Precision Rule-In (Val Spec >= 0.94),25596,2797,0.1075,0.8209,0.7968,0.7663,0.8273,0.3398,0.4708,0.8692,0.4286,0.0242

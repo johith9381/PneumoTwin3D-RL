@@ -1,0 +1,8 @@
+Case,Expected,Predicted,Conf,PASS
+SIIM Pos Chest X-Ray,0,0,1.0,True
+SIIM Neg Chest X-Ray,0,0,1.0,True
+Synthetic Color Landscape Photo,1,1,0.98,True
+Synthetic Abdomen CT,1,1,1.0,True
+Overexposed Blurry X-Ray,2,2,0.9928,True
+50 External-Style Augmented CXRs (Pass Rate),50,50,1.0,True
+50 Unseen Color+Gray Natural Photos (Block Rate),50,50,1.0,True

@@ -1,0 +1,20 @@
+===============================================================================
+SIIM-ACR DATASET SPLIT & DATA LEAKAGE LIMITATION AUDIT
+===============================================================================
+Total Authentic Images in Dataset: 12,047
+Train Split: 8,432 images (Pneumothorax Pos: 1,908)
+Val Split:   1,807 images (Pneumothorax Pos: 377)
+Test Split:  1,808 images (Pneumothorax Pos: 384)
+
+Image ID Overlap (Train <-> Val):  0
+Image ID Overlap (Train <-> Test): 0
+Image ID Overlap (Val <-> Test):   0
+
+TRANSPARENT METHODOLOGICAL LIMITATION DISCLOSURE:
+The Kaggle PNG repackaging (vbookshelf/pneumothorax-chest-xray-images-and-masks)
+provides standardized image/mask IDs and binary labels, but omits original DICOM
+PatientID metadata headers. Consequently, a group-aware patient-level split cannot
+be strictly proven. We implement a strict, disjoint image-level split (0 image overlap).
+Per the Zero-Unverified-Claim policy: patient-level leakage cannot be fully ruled out
+without patient IDs, and we state this limitation explicitly.
+===============================================================================
