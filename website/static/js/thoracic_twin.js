@@ -10,7 +10,8 @@ class ThoracicDigitalTwin {
         this.videoEl = document.getElementById(videoElementId);
 
         this.scene = new THREE.Scene();
-        this.scene.background = new THREE.Color(0x070d19);
+        // Transparent scene over light-hearted glassy studio CSS gradient
+        this.scene.background = null;
 
         const w = this.container.clientWidth || 720;
         const h = this.container.clientHeight || 560;
@@ -324,10 +325,10 @@ class ThoracicDigitalTwin {
 
         // 7. THORACIC RIBCAGE, STERNUM, SPINE & DIAPHRAGM
         const boneMat = new THREE.MeshStandardMaterial({
-            color: 0xcbd5e1,
-            roughness: 0.55,
+            color: 0x64748b,
+            roughness: 0.48,
             transparent: true,
-            opacity: 0.34,
+            opacity: 0.40,
             clippingPlanes: this.activeClipPlanes
         });
         // Thoracic spine column
@@ -536,6 +537,16 @@ class ThoracicDigitalTwin {
         }
     }
 
+    getSnapDefectCoords() {
+        const lm = this.landmarks.find(l => l.id === "defect");
+        const p = lm ? lm.pos : new THREE.Vector3(-1.4, 0.8, 0.2);
+        return {
+            coronal: Math.max(-1.4, Math.min(2.4, Number((p.z + 0.25).toFixed(2)))),
+            axial: Math.max(-1.8, Math.min(2.8, Number((p.y + 0.35).toFixed(2)))),
+            sagittal: 3.2
+        };
+    }
+
     async toggleARMode() {
         if (this.state.arActive) {
             // Stop AR camera passthrough
@@ -544,7 +555,7 @@ class ThoracicDigitalTwin {
                 this.arStream = null;
             }
             this.videoEl.classList.add("d-none");
-            this.scene.background = new THREE.Color(0x070d19);
+            this.scene.background = null;
             this.state.arActive = false;
             return false;
         }

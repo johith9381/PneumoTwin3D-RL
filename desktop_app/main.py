@@ -34,81 +34,84 @@ from digital_twin_3d import ThoracicDigitalTwin3D
 
 DARK_STYLESHEET = """
 QMainWindow, QWidget {
-    background-color: #0b1220;
-    color: #e2e8f0;
+    background-color: #f0f7ff;
+    color: #0f2942;
     font-family: "Helvetica Neue", "Segoe UI", Roboto, sans-serif;
     font-size: 12px;
 }
 QGroupBox {
-    border: 1px solid #1e293b;
-    border-radius: 8px;
-    margin-top: 10px;
-    padding: 10px 8px 8px 8px;
-    font-weight: 600;
-    color: #93c5fd;
-    background-color: #0f172a;
+    border: 1px solid #bae6fd;
+    border-radius: 12px;
+    margin-top: 12px;
+    padding: 12px 10px 10px 10px;
+    font-weight: 700;
+    color: #0284c7;
+    background-color: rgba(255, 255, 255, 228);
 }
 QGroupBox::title {
     subcontrol-origin: margin;
-    left: 10px;
-    padding: 0 4px;
+    left: 12px;
+    padding: 0 6px;
 }
 QPushButton {
-    background-color: #1e293b;
-    border: 1px solid #334155;
-    border-radius: 6px;
+    background-color: #ffffff;
+    border: 1px solid #bae6fd;
+    border-radius: 8px;
     padding: 7px 12px;
-    color: #f8fafc;
+    color: #0f2942;
     font-weight: 600;
 }
 QPushButton:hover {
-    background-color: #2563eb;
-    border-color: #3b82f6;
+    background-color: #e0f2fe;
+    border-color: #0284c7;
 }
 QPushButton#SnapBtn {
-    background-color: #b91c1c;
-    border-color: #ef4444;
+    background-color: #e11d48;
+    border-color: #f43f5e;
     color: #ffffff;
-    padding: 9px 12px;
+    padding: 9px 14px;
+    font-weight: 700;
 }
 QPushButton#SnapBtn:hover {
-    background-color: #dc2626;
+    background-color: #be123c;
 }
 QPushButton#LoadBtn {
     background-color: #0284c7;
-    border-color: #38bdf8;
+    border-color: #0ea5e9;
+    color: #ffffff;
 }
 QPushButton#LoadBtn:hover {
     background-color: #0369a1;
 }
 QComboBox {
-    background-color: #1e293b;
-    border: 1px solid #334155;
-    border-radius: 6px;
+    background-color: #ffffff;
+    border: 1px solid #bae6fd;
+    border-radius: 8px;
     padding: 6px 10px;
-    color: #f8fafc;
+    color: #0f2942;
 }
 QSlider::groove:horizontal {
-    border: 1px solid #334155;
+    border: 1px solid #cbd5e1;
     height: 6px;
-    background: #1e293b;
+    background: #e0f2fe;
     border-radius: 3px;
 }
 QSlider::handle:horizontal {
-    background: #38bdf8;
-    border: 1px solid #0284c7;
+    background: #0284c7;
+    border: 2px solid #ffffff;
     width: 14px;
     margin: -5px 0;
     border-radius: 7px;
 }
 QCheckBox {
     spacing: 6px;
-    color: #cbd5e1;
+    color: #334155;
+    font-weight: 600;
 }
 QFrame#MetricCard {
-    background-color: #111c33;
-    border: 1px solid #1e3a5f;
-    border-radius: 6px;
+    background-color: #f8fbff;
+    border: 1px solid #bae6fd;
+    border-radius: 8px;
     padding: 6px;
 }
 """
@@ -127,7 +130,7 @@ class ZoomableXrayView(QGraphicsView):
         self.setRenderHint(QPainter.SmoothPixmapTransform, True)
         self.setDragMode(QGraphicsView.ScrollHandDrag)
         self.setTransformationAnchor(QGraphicsView.AnchorUnderMouse)
-        self.setStyleSheet("background-color: #050a14; border: 1px solid #1e293b; border-radius: 6px;")
+        self.setStyleSheet("background-color: #f8fbff; border: 1px solid #bae6fd; border-radius: 8px;")
 
     def set_bgr_image(self, bgr: np.ndarray):
         rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
@@ -182,7 +185,7 @@ class PneumoDesktopWindow(QMainWindow):
         hdr = QLabel(
             "PneumoTwin 3D (Offline Reviewer Edition)  |  Tri-Expert 384px ONNX + RL Refiner + Interactive Multi-Planar Thoracic Digital Twin"
         )
-        hdr.setStyleSheet("font-size: 14px; font-weight: 700; color: #f8fafc; padding: 4px 8px; background: #0f172a; border: 1px solid #1e293b; border-radius: 6px;")
+        hdr.setStyleSheet("font-size: 14px; font-weight: 800; color: #0c4a6e; padding: 8px 14px; background: rgba(255,255,255,235); border: 1px solid #bae6fd; border-radius: 10px;")
         main_layout.addWidget(hdr)
 
         splitter = QSplitter(Qt.Horizontal)
@@ -328,7 +331,7 @@ class PneumoDesktopWindow(QMainWindow):
         self.lbl_diagnosis = QLabel("Awaiting radiograph...")
         self.lbl_diagnosis.setWordWrap(True)
         self.lbl_diagnosis.setAlignment(Qt.AlignCenter)
-        self.lbl_diagnosis.setStyleSheet("font-size: 14px; font-weight: 700; padding: 10px; border-radius: 6px; background: #1e293b;")
+        self.lbl_diagnosis.setStyleSheet("font-size: 14px; font-weight: 700; padding: 10px; border-radius: 8px; background: #e0f2fe; color: #0c4a6e;")
         mg_lay.addWidget(self.lbl_diagnosis)
 
         grid = QGridLayout()
@@ -347,10 +350,10 @@ class PneumoDesktopWindow(QMainWindow):
         ]
         for r_idx, (title, key) in enumerate(fields):
             k_lbl = QLabel(title)
-            k_lbl.setStyleSheet("color: #94a3b8; font-weight: 600;")
+            k_lbl.setStyleSheet("color: #475569; font-weight: 600;")
             v_lbl = QLabel("—")
             v_lbl.setWordWrap(True)
-            v_lbl.setStyleSheet("color: #f8fafc; font-weight: 700;")
+            v_lbl.setStyleSheet("color: #0f2942; font-weight: 700;")
             grid.addWidget(k_lbl, r_idx, 0)
             grid.addWidget(v_lbl, r_idx, 1)
             self.metric_labels[key] = v_lbl
@@ -462,17 +465,17 @@ class PneumoDesktopWindow(QMainWindow):
 
         if not res["allow_inference"]:
             self.lbl_diagnosis.setText(f"REJECTED BY SAFETY GATE: {gate['label']}")
-            self.lbl_diagnosis.setStyleSheet("font-size: 13px; font-weight: 700; padding: 10px; border-radius: 6px; background: #78350f; color: #fef3c7;")
+            self.lbl_diagnosis.setStyleSheet("font-size: 13px; font-weight: 700; padding: 10px; border-radius: 8px; background: #fef3c7; color: #92400e; border: 1px solid #f59e0b;")
             for k in ("severity", "prob", "side", "zone", "collapse", "bbox", "experts"):
                 self.metric_labels[k].setText("N/A (Blocked)")
             return
 
         if res["pred_positive"]:
             self.lbl_diagnosis.setText(f"PNEUMOTHORAX DETECTED  —  {res['affected_side']} Lung")
-            self.lbl_diagnosis.setStyleSheet("font-size: 14px; font-weight: 700; padding: 10px; border-radius: 6px; background: #7f1d1d; color: #fee2e2; border: 1px solid #ef4444;")
+            self.lbl_diagnosis.setStyleSheet("font-size: 14px; font-weight: 700; padding: 10px; border-radius: 8px; background: #ffe4e6; color: #9f1239; border: 1px solid #fb7185;")
         else:
             self.lbl_diagnosis.setText("NORMAL RADIOLOGY  —  No Pneumothorax")
-            self.lbl_diagnosis.setStyleSheet("font-size: 14px; font-weight: 700; padding: 10px; border-radius: 6px; background: #064e3b; color: #d1fae5; border: 1px solid #10b981;")
+            self.lbl_diagnosis.setStyleSheet("font-size: 14px; font-weight: 700; padding: 10px; border-radius: 8px; background: #d1fae5; color: #065f46; border: 1px solid #34d399;")
 
         self.metric_labels["severity"].setText(res["severity"])
         self.metric_labels["prob"].setText(f"{res['ensemble_prob'] * 100:.2f}% (tau={res['decision_threshold']:.3f})")

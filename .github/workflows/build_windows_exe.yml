@@ -1,0 +1,35 @@
+name: Build Standalone Windows & macOS Desktop App
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Install Desktop & ONNX Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r desktop_app/requirements.txt
+      - name: Fetch V4 ONNX Models from GitHub Release
+        shell: pwsh
+        run: |
+          $zip = "$env:TEMP\onnx_models.zip"
+          Invoke-WebRequest -Uri "https://github.com/johith9381/PneumoTwin3D-RL/releases/download/v1.0.0/PneumoTwin3D_ONNX_Models.zip" -OutFile $zip
+          Expand-Archive -Path $zip -DestinationPath . -Force
+          Copy-Item -Path "checkpoints/onnx/*.onnx" -Destination "desktop_app/assets/models/" -Force
+      - name: Build Windows Standalone PneumoTwin3D.exe
+        working-directory: desktop_app
+        run: |
+          pyinstaller --noconfirm --onefile --windowed --name PneumoTwin3D --add-data "assets;assets" --hidden-import pyvistaqt --hidden-import vtkmodules --hidden-import onnxruntime --hidden-import pydicom --exclude-module torch --exclude-module torchvision main.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PneumoTwin3D-Windows-exe
+          path: desktop_app/dist/PneumoTwin3D.exe

@@ -108,7 +108,7 @@ class ThoracicDigitalTwin3D:
 
     def __init__(self, plotter):
         self.plotter = plotter
-        self.plotter.set_background("#09111f", top="#0f1b30")
+        self.plotter.set_background("#eef6ff", top="#f8fbff")
 
         # 3 hardware VTK clipping planes: Sagittal (X), Coronal (Y), Axial (Z)
         self.plane_x = vtk.vtkPlane()
@@ -258,10 +258,10 @@ class ThoracicDigitalTwin3D:
         # 5. Ribcage / Spine / Sternum
         self._add_clipped_mesh(
             self.static_rib_mesh,
-            color="#cbd5e1",
+            color="#64748b",
             style="wireframe" if self.show_ribcage_wireframe else "surface",
-            opacity=0.26 if self.show_ribcage_wireframe else 0.34,
-            line_width=1.0,
+            opacity=0.34 if self.show_ribcage_wireframe else 0.36,
+            line_width=1.05,
         )
 
         # 6. Diaphragm Dome
@@ -302,11 +302,11 @@ class ThoracicDigitalTwin3D:
                 pts,
                 lbls,
                 font_size=11,
-                text_color="#f8fafc",
-                point_color="#38bdf8",
+                text_color="#0f2942",
+                point_color="#0284c7",
                 point_size=7,
-                shape_opacity=0.45,
-                shape_color="#0f172a",
+                shape_opacity=0.82,
+                shape_color="#ffffff",
                 always_visible=True,
             )
 

@@ -2,70 +2,292 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pneumothorax AI &amp; AR 3D Thoracic Digital Twin</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>PneumoTwin 3D &bull; Clinical AI &amp; AR Thoracic Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
-        body { background-color: #070d19; color: #f8fafc; font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; }
-        .card { background-color: #111c33; border: 1px solid #263656; border-radius: 14px; }
-        .dropzone { border: 2px dashed #38bdf8; border-radius: 12px; padding: 30px; text-align: center; cursor: pointer; background: #0a1224; transition: 0.25s; }
-        .dropzone:hover { background: #14223d; border-color: #7dd3fc; }
-        .mip-img { width: 100%; border-radius: 8px; border: 1px solid #334155; background: #000; }
-        .warning-banner { background-color: #7f1d1d; border: 1px solid #ef4444; color: #fecaca; padding: 12px 16px; border-radius: 8px; font-weight: 600; }
-        .gate-banner-rejected { background-color: #451a03; border: 1px solid #f59e0b; color: #fde68a; padding: 14px 18px; border-radius: 10px; }
-        .gate-banner-valid { background-color: #064e3b; border: 1px solid #10b981; color: #a7f3d0; padding: 14px 18px; border-radius: 10px; }
-        .twin-stage { position: relative; width: 100%; height: 540px; border-radius: 12px; overflow: hidden; background: #070d19; border: 1px solid #263656; }
+        :root {
+            --ink-primary: #0f2942;
+            --ink-muted: #4b6584;
+            --sky-accent: #0284c7;
+            --teal-accent: #0d9488;
+            --mint-soft: #d1fae5;
+            --rose-accent: #e11d48;
+            --glass-bg: rgba(255, 255, 255, 0.72);
+            --glass-bg-strong: rgba(255, 255, 255, 0.86);
+            --glass-border: rgba(255, 255, 255, 0.92);
+            --glass-edge: rgba(14, 165, 233, 0.16);
+        }
+
+        body {
+            min-height: 100vh;
+            color: var(--ink-primary);
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background:
+                radial-gradient(circle at 12% 10%, rgba(125, 211, 252, 0.42) 0%, transparent 42%),
+                radial-gradient(circle at 88% 14%, rgba(167, 243, 208, 0.40) 0%, transparent 44%),
+                radial-gradient(circle at 75% 88%, rgba(254, 205, 211, 0.32) 0%, transparent 45%),
+                linear-gradient(150deg, #eff7ff 0%, #f7fbff 48%, #ebf9f7 100%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px) saturate(165%);
+            -webkit-backdrop-filter: blur(20px) saturate(165%);
+            border: 1px solid var(--glass-border);
+            outline: 1px solid var(--glass-edge);
+            border-radius: 22px;
+            box-shadow: 0 14px 40px rgba(15, 58, 96, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(14, 165, 233, 0.25);
+            color: var(--sky-accent);
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.08);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.22);
+        }
+
+        .brand-title {
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(120deg, #0c4a6e 0%, #0284c7 52%, #0d9488 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .dropzone {
+            border: 2px dashed rgba(2, 132, 199, 0.36);
+            border-radius: 18px;
+            padding: 26px 20px;
+            text-align: center;
+            cursor: pointer;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(224, 242, 254, 0.45));
+            transition: all 0.25s ease;
+        }
+
+        .dropzone:hover {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(204, 251, 241, 0.55));
+            border-color: #0284c7;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 26px rgba(2, 132, 199, 0.12);
+        }
+
+        .btn-medical-primary {
+            background: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
+            border: none;
+            color: #ffffff;
+            font-weight: 700;
+            border-radius: 999px;
+            padding: 10px 24px;
+            box-shadow: 0 8px 20px rgba(2, 132, 199, 0.24);
+            transition: all 0.2s ease;
+        }
+
+        .btn-medical-primary:hover {
+            color: #ffffff;
+            transform: translateY(-1px);
+            box-shadow: 0 10px 24px rgba(13, 148, 136, 0.30);
+        }
+
+        .preset-btn {
+            border-radius: 12px;
+            padding: 9px 14px;
+            font-weight: 600;
+            font-size: 13px;
+            border: 1px solid transparent;
+            background: rgba(255, 255, 255, 0.85);
+            color: var(--ink-primary);
+            box-shadow: 0 3px 10px rgba(15, 41, 66, 0.05);
+            transition: all 0.2s ease;
+        }
+        .preset-btn:hover { transform: translateY(-1px); }
+        .preset-pos { border-color: rgba(244, 63, 94, 0.32); color: #be123c; background: rgba(255, 241, 242, 0.86); }
+        .preset-pos:hover { background: #ffe4e6; }
+        .preset-neg { border-color: rgba(16, 185, 129, 0.34); color: #047857; background: rgba(236, 253, 245, 0.88); }
+        .preset-neg:hover { background: #d1fae5; }
+        .preset-ood { border-color: rgba(245, 158, 11, 0.35); color: #b45309; background: rgba(255, 251, 235, 0.88); }
+        .preset-ood:hover { background: #fef3c7; }
+
+        .twin-stage {
+            position: relative;
+            width: 100%;
+            height: clamp(360px, 56vh, 540px);
+            border-radius: 18px;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.92) 0%, rgba(224, 242, 254, 0.82) 55%, rgba(204, 251, 241, 0.72) 100%);
+            border: 1px solid rgba(14, 165, 233, 0.22);
+            box-shadow: inset 0 2px 14px rgba(14, 116, 144, 0.08);
+        }
+
         #arVideo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
         #twinCanvasWrap { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
         #twinLabels { position: absolute; inset: 0; pointer-events: none; z-index: 2; overflow: hidden; }
+
         .twin-pin {
             position: absolute; top: 0; left: 0; display: flex; align-items: center; gap: 5px;
-            background: rgba(7, 13, 25, 0.82); border: 1px solid #38bdf8; border-radius: 999px;
-            padding: 2px 8px; font-size: 11px; font-weight: 600; color: #f8fafc;
-            white-space: nowrap; backdrop-filter: blur(4px); box-shadow: 0 2px 8px rgba(0,0,0,0.45);
+            background: rgba(255, 255, 255, 0.86);
+            border: 1px solid rgba(2, 132, 199, 0.38);
+            border-radius: 999px;
+            padding: 3px 9px; font-size: 11px; font-weight: 700; color: #0f2942;
+            white-space: nowrap;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 4px 12px rgba(15, 41, 66, 0.12);
         }
         .pin-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
-        .slider-box { background: #0b1426; border: 1px solid #1e293b; border-radius: 10px; padding: 12px 14px; }
-        .form-range::-webkit-slider-thumb { background: #38bdf8; }
-        .stat-pill { background: #0b1426; border: 1px solid #263656; border-radius: 10px; padding: 10px 14px; }
+
+        .glass-subbox {
+            background: rgba(255, 255, 255, 0.62);
+            border: 1px solid rgba(186, 230, 253, 0.65);
+            border-radius: 14px;
+            padding: 12px 14px;
+        }
+
+        .stat-pill {
+            background: var(--glass-bg-strong);
+            border: 1px solid rgba(186, 230, 253, 0.75);
+            border-radius: 14px;
+            padding: 12px 14px;
+            box-shadow: 0 4px 14px rgba(14, 116, 144, 0.05);
+        }
+
+        .mip-img {
+            width: 100%;
+            border-radius: 12px;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            background: #0f172a;
+            box-shadow: 0 4px 14px rgba(15, 41, 66, 0.08);
+        }
+
+        .form-range::-webkit-slider-runnable-track {
+            background: linear-gradient(90deg, #bae6fd, #99f6e4);
+            height: 6px;
+            border-radius: 999px;
+        }
+        .form-range::-webkit-slider-thumb {
+            background: #0284c7;
+            border: 2px solid #ffffff;
+            box-shadow: 0 2px 6px rgba(2, 132, 199, 0.35);
+            margin-top: -5px;
+        }
+
+        .gate-banner-valid {
+            background: rgba(236, 253, 245, 0.88);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(16, 185, 129, 0.42);
+            color: #065f46;
+            padding: 14px 18px;
+            border-radius: 16px;
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.08);
+        }
+
+        .gate-banner-rejected {
+            background: rgba(255, 251, 235, 0.92);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(245, 158, 11, 0.45);
+            color: #92400e;
+            padding: 14px 18px;
+            border-radius: 16px;
+            box-shadow: 0 6px 20px rgba(245, 158, 11, 0.09);
+        }
+
+        .warning-banner {
+            background: rgba(255, 241, 242, 0.90);
+            border: 1px solid rgba(244, 63, 94, 0.45);
+            color: #9f1239;
+            padding: 12px 16px;
+            border-radius: 14px;
+            font-weight: 600;
+        }
+
+        .btn-glass-action {
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(2, 132, 199, 0.28);
+            color: var(--sky-accent);
+            font-weight: 700;
+            border-radius: 999px;
+            padding: 5px 14px;
+            transition: 0.2s;
+        }
+        .btn-glass-action:hover { background: #e0f2fe; color: #0369a1; }
+
+        .btn-snap-coral {
+            background: linear-gradient(135deg, #f43f5e, #e11d48);
+            border: none;
+            color: #ffffff;
+            font-weight: 700;
+            border-radius: 999px;
+            padding: 5px 14px;
+            box-shadow: 0 4px 12px rgba(225, 29, 72, 0.22);
+        }
+        .btn-snap-coral:hover { color: #ffffff; opacity: 0.93; }
     </style>
 </head>
-<body class="py-4">
-<div class="container-fluid px-4" style="max-width: 1440px;">
+<body class="py-3 py-md-4">
+<div class="container-fluid px-3 px-md-4" style="max-width: 1460px;">
     <!-- Header -->
-    <div class="row mb-4 align-items-center">
+    <div class="row mb-4 align-items-center g-2">
         <div class="col-lg-8">
-            <h2 class="fw-bold text-info mb-1">Pneumothorax Clinical AI, RL Localization &amp; 3D AR Digital Twin</h2>
-            <p class="text-secondary mb-0">Universal DICOM / External CXR Support &bull; Stage 0 Domain Gate &bull; Multi-Cohort 384&times;384 Ensemble &bull; Physical 3D Lung Slicing</p>
+            <h2 class="brand-title mb-1">PneumoTwin 3D &bull; Clinical AI &amp; AR Studio</h2>
+            <p class="mb-0 small" style="color: var(--ink-muted);">
+                Universal DICOM / External CXR Decoder &bull; Safety Domain Gate &bull; 384&times;384 Tri-Expert Ensemble &bull; Interactive 3D Lung Slicing
+            </p>
         </div>
-        <div class="col-lg-4 text-lg-end mt-2 mt-lg-0">
-            <span class="badge bg-success px-3 py-2">Service Online &bull; Persistent Mode</span>
-            <span class="badge bg-primary px-3 py-2 ms-1" id="modelBadge">384&times;384 Multi-Cohort v3</span>
+        <div class="col-lg-4 text-lg-end d-flex flex-wrap gap-2 justify-content-lg-end">
+            <span class="hero-pill"><span class="status-dot"></span> Online &bull; Always Running</span>
+            <span class="hero-pill" style="color: var(--teal-accent);" id="modelBadge">Tri-Expert 384px &bull; Platt Calibrated</span>
         </div>
     </div>
 
     <!-- Upload & Quick Test Presets -->
     <div class="row mb-4">
         <div class="col-12">
-            <div class="card p-3 p-md-4">
+            <div class="glass-card p-3 p-md-4">
                 <div class="row align-items-center g-3">
                     <div class="col-lg-8">
                         <form id="uploadForm">
                             <div class="dropzone" id="dropzone">
-                                <h5 class="mb-1 text-light">Drag &amp; Drop Any Chest X-Ray (Internal or External)</h5>
-                                <p class="text-secondary small mb-2">Supports DICOM (<code>.dcm</code>, including MONOCHROME1), 16-bit PNG/TIFF, JPG, WEBP, or hospital film screenshots</p>
+                                <h5 class="fw-bold mb-1" style="color: var(--ink-primary);">Upload or Drop Any Chest Radiograph</h5>
+                                <p class="small mb-3" style="color: var(--ink-muted);">
+                                    Works on Desktop &amp; Mobile &bull; Supports DICOM (<code>.dcm</code> / <code>MONOCHROME1</code>), 16-bit PNG/TIFF, JPG &amp; Hospital Screenshots
+                                </p>
                                 <input type="file" id="fileInput" name="file" accept="image/*,.dcm" class="d-none">
-                                <button type="button" class="btn btn-info text-dark fw-semibold px-4" onclick="document.getElementById('fileInput').click()">Upload Radiograph</button>
+                                <button type="button" class="btn btn-medical-primary" onclick="document.getElementById('fileInput').click()">
+                                    Choose Radiograph File
+                                </button>
                             </div>
                         </form>
                     </div>
                     <div class="col-lg-4">
-                        <div class="slider-box h-100">
-                            <div class="fw-semibold text-light mb-2">One-Click Sample Cases</div>
+                        <div class="glass-subbox h-100">
+                            <div class="fw-bold small text-uppercase mb-2" style="color: var(--sky-accent); letter-spacing: 0.04em;">
+                                Quick Clinical Presets
+                            </div>
                             <div class="d-grid gap-2">
-                                <button class="btn btn-outline-danger btn-sm text-start" onclick="runPreset('positive_xray.png')">Test Positive Pneumothorax CXR</button>
-                                <button class="btn btn-outline-success btn-sm text-start" onclick="runPreset('negative_xray.png')">Test Healthy Normal CXR</button>
-                                <button class="btn btn-outline-warning btn-sm text-start" onclick="runPreset('non_chest_photo.jpg')">Test Out-of-Domain Guardrail</button>
+                                <button class="preset-btn preset-pos text-start" onclick="runPreset('positive_xray.png')">Test Positive Pneumothorax CXR</button>
+                                <button class="preset-btn preset-neg text-start" onclick="runPreset('negative_xray.png')">Test Healthy Normal CXR</button>
+                                <button class="preset-btn preset-ood text-start" onclick="runPreset('non_chest_photo.jpg')">Test Out-of-Domain Safety Gate</button>
                             </div>
                         </div>
                     </div>
@@ -77,8 +299,10 @@
     <!-- Loading Spinner -->
     <div class="row justify-content-center d-none" id="loadingSpinner">
         <div class="col-md-6 text-center py-4">
-            <div class="spinner-border text-info" style="width: 3rem; height: 3rem;" role="status"></div>
-            <h5 class="mt-3 text-light">Running Universal Decoder, Stage 0 Domain Gate, RL Agent &amp; 3D Digital Twin...</h5>
+            <div class="glass-card p-4 d-inline-block">
+                <div class="spinner-border" style="width: 2.8rem; height: 2.8rem; color: var(--sky-accent);" role="status"></div>
+                <h6 class="mt-3 mb-0 fw-bold" style="color: var(--ink-primary);">Analyzing Radiograph &amp; Synchronizing 3D Thoracic Twin...</h6>
+            </div>
         </div>
     </div>
 
@@ -89,17 +313,18 @@
 
     <!-- Main Diagnostic + 3D AR Digital Twin Workspace -->
     <div class="row g-4 mb-4">
-        <!-- Left: 3D AR Thoracic Digital Twin (Always Interactive!) -->
+        <!-- Left: 3D AR Thoracic Digital Twin -->
         <div class="col-xl-7">
-            <div class="card p-3 h-100">
-                <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2">
+            <div class="glass-card p-3 p-md-4 h-100">
+                <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
                     <div>
-                        <h5 class="mb-0 text-light fw-bold">3D Thoracic Digital Twin &amp; Physical Slicing Studio</h5>
-                        <small class="text-secondary">Drag to orbit &bull; Scroll to zoom &bull; Slice physically through lobes, pleura &amp; bronchial tree</small>
+                        <h5 class="mb-0 fw-bold" style="color: var(--ink-primary);">3D Thoracic Digital Twin &amp; Slicing Studio</h5>
+                        <small style="color: var(--ink-muted);">Orbit, zoom, enter Camera AR (Desktop/Phone), or slice cleanly into lung lobes &amp; pleura</small>
                     </div>
-                    <div class="d-flex gap-2">
-                        <button class="btn btn-sm btn-outline-info" id="arToggleBtn" onclick="toggleAR()">Enter AR Camera</button>
-                        <button class="btn btn-sm btn-outline-secondary" onclick="resetSlicing()">Reset Slices</button>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button class="btn btn-sm btn-snap-coral" onclick="snapToDefect()">Snap to Defect</button>
+                        <button class="btn btn-sm btn-glass-action" id="arToggleBtn" onclick="toggleAR()">Enter AR Camera</button>
+                        <button class="btn btn-sm btn-glass-action" style="color: var(--ink-muted); border-color: rgba(100,116,139,0.28);" onclick="resetSlicing()">Reset Slices</button>
                     </div>
                 </div>
 
@@ -112,57 +337,57 @@
                 <!-- Slicing & Simulation Controls -->
                 <div class="row g-2">
                     <div class="col-md-4">
-                        <div class="slider-box">
-                            <label class="form-label small text-info mb-1">Coronal Slice (Front &harr; Back): <span id="lblCor">2.5</span></label>
+                        <div class="glass-subbox">
+                            <label class="form-label small fw-bold mb-1" style="color: var(--sky-accent);">Coronal Slice: <span id="lblCor">2.50</span></label>
                             <input type="range" class="form-range" id="sliceCoronal" min="-1.6" max="2.5" step="0.05" value="2.5">
                         </div>
                     </div>
                     <div class="col-md-4">
-                        <div class="slider-box">
-                            <label class="form-label small text-info mb-1">Axial Slice (Apex &harr; Base): <span id="lblAx">3.0</span></label>
+                        <div class="glass-subbox">
+                            <label class="form-label small fw-bold mb-1" style="color: var(--sky-accent);">Axial Slice: <span id="lblAx">3.00</span></label>
                             <input type="range" class="form-range" id="sliceAxial" min="-2.0" max="3.0" step="0.05" value="3.0">
                         </div>
                     </div>
                     <div class="col-md-4">
-                        <div class="slider-box">
-                            <label class="form-label small text-info mb-1">Sagittal Slice (L &harr; R): <span id="lblSag">3.2</span></label>
+                        <div class="glass-subbox">
+                            <label class="form-label small fw-bold mb-1" style="color: var(--sky-accent);">Sagittal Slice: <span id="lblSag">3.20</span></label>
                             <input type="range" class="form-range" id="sliceSagittal" min="-3.2" max="3.2" step="0.05" value="3.2">
                         </div>
                     </div>
                     <div class="col-md-6">
-                        <div class="slider-box">
-                            <label class="form-label small text-warning mb-1">Decompression / Collapse Simulation: <span id="lblCollapse">28%</span></label>
+                        <div class="glass-subbox">
+                            <label class="form-label small fw-bold mb-1" style="color: var(--rose-accent);">Collapse / Decompression: <span id="lblCollapse">28%</span></label>
                             <input type="range" class="form-range" id="collapseSlider" min="0" max="85" step="1" value="28">
                         </div>
                     </div>
                     <div class="col-md-6">
-                        <div class="slider-box">
-                            <label class="form-label small text-success mb-1">Exploded Anatomical Separation: <span id="lblExplode">0.0</span></label>
+                        <div class="glass-subbox">
+                            <label class="form-label small fw-bold mb-1" style="color: var(--teal-accent);">Exploded Anatomy: <span id="lblExplode">0.00</span></label>
                             <input type="range" class="form-range" id="explodeSlider" min="0" max="1.0" step="0.05" value="0">
                         </div>
                     </div>
                 </div>
 
-                <div class="d-flex flex-wrap gap-3 mt-3 px-1">
+                <div class="d-flex flex-wrap gap-3 mt-3 px-1 small fw-semibold" style="color: var(--ink-muted);">
                     <div class="form-check form-switch">
                         <input class="form-check-input" type="checkbox" id="chkLabels" checked>
-                        <label class="form-check-label small" for="chkLabels">Anatomical Labels</label>
+                        <label class="form-check-label" for="chkLabels">Anatomical Labels</label>
                     </div>
                     <div class="form-check form-switch">
                         <input class="form-check-input" type="checkbox" id="chkRibs" checked>
-                        <label class="form-check-label small" for="chkRibs">Ribcage &amp; Diaphragm</label>
+                        <label class="form-check-label" for="chkRibs">Ribcage &amp; Diaphragm</label>
                     </div>
                     <div class="form-check form-switch">
                         <input class="form-check-input" type="checkbox" id="chkAirway" checked>
-                        <label class="form-check-label small" for="chkAirway">Trachea &amp; Bronchi</label>
+                        <label class="form-check-label" for="chkAirway">Trachea &amp; Bronchi</label>
                     </div>
                     <div class="form-check form-switch">
                         <input class="form-check-input" type="checkbox" id="chkHealthy" checked>
-                        <label class="form-check-label small" for="chkHealthy">Healthy Pleural Boundary</label>
+                        <label class="form-check-label" for="chkHealthy">Healthy Pleural Ghost</label>
                     </div>
                     <div class="form-check form-switch">
                         <input class="form-check-input" type="checkbox" id="chkCxr" checked>
-                        <label class="form-check-label small" for="chkCxr">CXR Slice Plane</label>
+                        <label class="form-check-label" for="chkCxr">CXR Slice Plane</label>
                     </div>
                 </div>
             </div>
@@ -170,39 +395,39 @@
 
         <!-- Right: Clinical Inference, Segmentation + RL Trajectory -->
         <div class="col-xl-5">
-            <div class="card p-3 p-md-4 h-100" id="diagnosticCard">
-                <h5 class="text-light fw-bold mb-3">Diagnostic Inference &amp; RL Localization</h5>
-                <div id="awaitingPrompt" class="text-secondary small mb-3">
-                    Upload any radiograph above (or click a preset) to synchronize this 3D Digital Twin with live segmentation &amp; RL localization outputs.
+            <div class="glass-card p-3 p-md-4 h-100" id="diagnosticCard">
+                <h5 class="fw-bold mb-3" style="color: var(--ink-primary);">Clinical AI Triage &amp; RL Localization</h5>
+                <div id="awaitingPrompt" class="glass-subbox small mb-3" style="color: var(--ink-muted);">
+                    Select one of the quick presets above or upload any radiograph (PNG, JPG, or DICOM) to view calibrated confidence, pleural segmentation, RL bounding-box steps, and live 3D mapping.
                 </div>
 
                 <div id="inferenceResults" class="d-none">
                     <div class="stat-pill mb-3">
-                        <div class="small text-secondary">Ensemble Diagnosis (&tau; = <span id="threshSpan">0.530</span>)</div>
-                        <h4 class="fw-bold mb-1" id="predClass">--</h4>
-                        <div class="progress mt-2" style="height: 22px;">
-                            <div class="progress-bar bg-info fw-bold" id="confBar" role="progressbar" style="width: 0%;">0%</div>
+                        <div class="small fw-semibold" style="color: var(--ink-muted);">Tri-Expert Ensemble (&tau; = <span id="threshSpan">0.278</span>)</div>
+                        <h4 class="fw-extrabold mb-1" id="predClass">--</h4>
+                        <div class="progress mt-2 rounded-pill" style="height: 22px; background: rgba(226, 232, 240, 0.7);">
+                            <div class="progress-bar fw-bold rounded-pill" id="confBar" role="progressbar" style="width: 0%;">0%</div>
                         </div>
-                        <div class="row mt-2 small text-secondary" id="expertBreakdown"></div>
+                        <div class="row mt-2 small fw-semibold" style="color: var(--ink-muted);" id="expertBreakdown"></div>
                     </div>
 
                     <div class="row g-2 mb-3">
                         <div class="col-4">
                             <div class="stat-pill text-center">
-                                <div class="small text-secondary">Affected Side</div>
-                                <div class="fw-bold text-warning text-uppercase" id="dtSide">--</div>
+                                <div class="small fw-semibold" style="color: var(--ink-muted);">Affected Side</div>
+                                <div class="fw-bold text-uppercase" style="color: var(--rose-accent);" id="dtSide">--</div>
                             </div>
                         </div>
                         <div class="col-4">
                             <div class="stat-pill text-center">
-                                <div class="small text-secondary">Collapse Est.</div>
-                                <div class="fw-bold text-info" id="dtCollapse">--</div>
+                                <div class="small fw-semibold" style="color: var(--ink-muted);">Collapse Est.</div>
+                                <div class="fw-bold" style="color: var(--sky-accent);" id="dtCollapse">--</div>
                             </div>
                         </div>
                         <div class="col-4">
                             <div class="stat-pill text-center">
-                                <div class="small text-secondary">Defect Zone</div>
-                                <div class="fw-bold text-light" id="dtZone">--</div>
+                                <div class="small fw-semibold" style="color: var(--ink-muted);">Defect Zone</div>
+                                <div class="fw-bold" style="color: var(--teal-accent);" id="dtZone">--</div>
                             </div>
                         </div>
                     </div>
@@ -211,11 +436,11 @@
 
                     <div class="row g-2">
                         <div class="col-6">
-                            <div class="small text-secondary mb-1">U-Net Mask + RL Box Overlay</div>
+                            <div class="small fw-semibold mb-1" style="color: var(--ink-muted);">U-Net Mask + RL Box</div>
                             <img id="overlayImg" class="mip-img" src="" alt="Overlay">
                         </div>
                         <div class="col-6">
-                            <div class="small text-secondary mb-1">RL Trajectory (<span id="trajAction">--</span>)</div>
+                            <div class="small fw-semibold mb-1" style="color: var(--ink-muted);">RL Search (<span id="trajAction">--</span>)</div>
                             <img id="trajectoryImg" class="mip-img" src="" alt="RL Trajectory">
                         </div>
                     </div>
@@ -226,12 +451,12 @@
 
     <!-- Classical MIP Pipeline Breakdown -->
     <div class="row g-3 mb-4 d-none" id="mipBreakdown">
-        <div class="col-12"><h5 class="text-light fw-bold">Medical Image Processing (MIP) Pipeline</h5></div>
-        <div class="col-md col-6"><div class="card p-2 text-center"><small class="text-secondary mb-1">1. Normalized Input</small><img id="imgOrig" class="mip-img"></div></div>
-        <div class="col-md col-6"><div class="card p-2 text-center"><small class="text-secondary mb-1">2. Denoised</small><img id="imgDenoised" class="mip-img"></div></div>
-        <div class="col-md col-6"><div class="card p-2 text-center"><small class="text-secondary mb-1">3. CLAHE Enhanced</small><img id="imgEnhanced" class="mip-img"></div></div>
-        <div class="col-md col-6"><div class="card p-2 text-center"><small class="text-secondary mb-1">4. Lung Mask</small><img id="imgMask" class="mip-img"></div></div>
-        <div class="col-md col-6"><div class="card p-2 text-center"><small class="text-secondary mb-1">5. Pleural Edges</small><img id="imgEdges" class="mip-img"></div></div>
+        <div class="col-12"><h5 class="fw-bold" style="color: var(--ink-primary);">Radiograph Image Processing Pipeline</h5></div>
+        <div class="col-md col-6"><div class="glass-card p-2 text-center"><small class="fw-semibold d-block mb-1" style="color: var(--ink-muted);">1. Normalized</small><img id="imgOrig" class="mip-img"></div></div>
+        <div class="col-md col-6"><div class="glass-card p-2 text-center"><small class="fw-semibold d-block mb-1" style="color: var(--ink-muted);">2. Denoised</small><img id="imgDenoised" class="mip-img"></div></div>
+        <div class="col-md col-6"><div class="glass-card p-2 text-center"><small class="fw-semibold d-block mb-1" style="color: var(--ink-muted);">3. CLAHE Contrast</small><img id="imgEnhanced" class="mip-img"></div></div>
+        <div class="col-md col-6"><div class="glass-card p-2 text-center"><small class="fw-semibold d-block mb-1" style="color: var(--ink-muted);">4. Lung Mask</small><img id="imgMask" class="mip-img"></div></div>
+        <div class="col-md col-6"><div class="glass-card p-2 text-center"><small class="fw-semibold d-block mb-1" style="color: var(--ink-muted);">5. Pleural Edges</small><img id="imgEdges" class="mip-img"></div></div>
     </div>
 </div>
 
@@ -266,8 +491,16 @@
         sliceAxial.value = 3.0;
         sliceSagittal.value = 3.2;
         explodeSlider.value = 0.0;
-        document.getElementById("lblExplode").innerText = "0.0";
+        document.getElementById("lblExplode").innerText = "0.00";
         twin.setExplode(0.0);
+        updateSlices();
+    }
+
+    function snapToDefect() {
+        const snap = twin.getSnapDefectCoords();
+        sliceCoronal.value = snap.coronal;
+        sliceAxial.value = snap.axial;
+        sliceSagittal.value = snap.sagittal;
         updateSlices();
     }
 
@@ -299,17 +532,17 @@
         const active = await twin.toggleARMode();
         const btn = document.getElementById("arToggleBtn");
         btn.innerText = active ? "Exit AR Camera" : "Enter AR Camera";
-        btn.className = active ? "btn btn-sm btn-warning text-dark fw-bold" : "btn btn-sm btn-outline-info";
+        btn.className = active ? "btn btn-sm btn-warning fw-bold rounded-pill px-3" : "btn btn-sm btn-glass-action";
     }
 
     const fileInput = document.getElementById("fileInput");
     const dropzone = document.getElementById("dropzone");
     fileInput.addEventListener("change", () => { if (fileInput.files.length) uploadFile(fileInput.files[0]); });
-    dropzone.addEventListener("dragover", e => { e.preventDefault(); dropzone.style.borderColor = "#7dd3fc"; });
-    dropzone.addEventListener("dragleave", () => { dropzone.style.borderColor = "#38bdf8"; });
+    dropzone.addEventListener("dragover", e => { e.preventDefault(); dropzone.style.borderColor = "#0d9488"; });
+    dropzone.addEventListener("dragleave", () => { dropzone.style.borderColor = "rgba(2, 132, 199, 0.36)"; });
     dropzone.addEventListener("drop", e => {
         e.preventDefault();
-        dropzone.style.borderColor = "#38bdf8";
+        dropzone.style.borderColor = "rgba(2, 132, 199, 0.36)";
         if (e.dataTransfer.files.length) uploadFile(e.dataTransfer.files[0]);
     });
 
@@ -339,14 +572,14 @@
             const gateRes = data.domain_gate;
             if (!data.allow_inference) {
                 gateBanner.className = "gate-banner-rejected";
-                gateBanner.innerHTML = `<strong>Stage 0 Domain Gate Blocked (${gateRes.label} &bull; ${(gateRes.confidence*100).toFixed(1)}%):</strong> ${data.message}`;
+                gateBanner.innerHTML = `<strong>Safety Gate Blocked (${gateRes.label} &bull; ${(gateRes.confidence*100).toFixed(1)}%):</strong> ${data.message}`;
                 document.getElementById("inferenceResults").classList.add("d-none");
                 document.getElementById("mipBreakdown").classList.add("d-none");
                 return;
             }
 
             gateBanner.className = "gate-banner-valid";
-            gateBanner.innerHTML = `<strong>Stage 0 Verified (${gateRes.label} &bull; ${(gateRes.confidence*100).toFixed(1)}%):</strong> ${gateRes.message}`;
+            gateBanner.innerHTML = `<strong>Radiograph Verified (${gateRes.label} &bull; ${(gateRes.confidence*100).toFixed(1)}%):</strong> ${gateRes.message}`;
             document.getElementById("awaitingPrompt").classList.add("d-none");
             document.getElementById("inferenceResults").classList.remove("d-none");
             document.getElementById("mipBreakdown").classList.remove("d-none");
@@ -359,7 +592,9 @@
             const confBar = document.getElementById("confBar");
             confBar.style.width = data.confidence_percentage + "%";
             confBar.innerText = data.confidence_percentage + "% Confidence";
-            confBar.className = data.prediction_code === 1 ? "progress-bar bg-danger fw-bold" : "progress-bar bg-success fw-bold";
+            confBar.className = data.prediction_code === 1
+                ? "progress-bar bg-danger fw-bold rounded-pill"
+                : "progress-bar bg-success fw-bold rounded-pill";
 
             document.getElementById("expertBreakdown").innerHTML =
                 `<div class="col-4">UNet: ${(data.expert_a_probability*100).toFixed(1)}%</div>` +
@@ -397,7 +632,6 @@
                 }, 850);
             }
 
-            // Sync live 3D Digital Twin!
             twin.updateFromPrediction(data);
         })
         .catch(err => {
