@@ -360,12 +360,17 @@ class OfflinePneumoDetector:
 
         x1, y1, bw, bh = bbox_norm
         x2, y2 = min(1.0, x1 + bw), min(1.0, y1 + bh)
-        px1, py1, px2, py2 = int(x1 * 384), int(y1 * 384), int(x2 * 384), int(y2 * 384)
-        box_color = (60, 75, 255) if pred_pos == 1 else (90, 210, 120)
-        label_txt = f"PTX {ens_prob*100:.1f}% ({affected_side})" if pred_pos == 1 else f"NORMAL ({(1-ens_prob)*100:.1f}%)"
-        cv2.rectangle(overlay, (px1, py1), (px2, py2), box_color, 2)
-        cv2.rectangle(overlay, (px1, max(0, py1 - 20)), (min(384, px1 + 195), py1), box_color, -1)
-        cv2.putText(overlay, label_txt, (px1 + 4, max(14, py1 - 5)), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (255, 255, 255), 1, cv2.LINE_AA)
+        if pred_pos == 1:
+            px1, py1, px2, py2 = int(x1 * 384), int(y1 * 384), int(x2 * 384), int(y2 * 384)
+            box_color = (60, 75, 255)
+            label_txt = f"PTX {ens_prob*100:.1f}% ({affected_side})"
+            cv2.rectangle(overlay, (px1, py1), (px2, py2), box_color, 2)
+            cv2.rectangle(overlay, (px1, max(0, py1 - 22)), (min(384, px1 + 195), py1), box_color, -1)
+            cv2.putText(overlay, label_txt, (px1 + 5, max(15, py1 - 6)), cv2.FONT_HERSHEY_SIMPLEX, 0.48, (255, 255, 255), 1, cv2.LINE_AA)
+        else:
+            cv2.rectangle(overlay, (10, 10), (242, 34), (72, 168, 92), -1)
+            cv2.putText(overlay, f"NORMAL ({(1-ens_prob)*100:.1f}% Conf.)", (18, 27), cv2.FONT_HERSHEY_SIMPLEX, 0.50, (255, 255, 255), 1, cv2.LINE_AA)
+            x1, y1, bw, bh, x2, y2 = 0.0, 0.0, 0.0, 0.0, 0.0, 0.0
 
         latency_ms = round((time.perf_counter() - t_start) * 1000.0, 1)
         return {
